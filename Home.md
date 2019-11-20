@@ -1,9 +1,9 @@
-<div align=center><img width="350" height=“150” src="https://raw.githubusercontent.com/youlookwhat/ByRecyclerView/master/art/png_logo_byrecyclerview.png"/></div>
+<!--<div align=center><img width="350" height=“150” src="https://raw.githubusercontent.com/youlookwhat/ByRecyclerView/master/art/png_logo_byrecyclerview.png"/></div>-->
 
-## 概述
+## 1 概述
 **ByRecyclerView**是一个用来处理App中列表展示的框架。它结合了`优化过的RecyclerView`和`多种BaseRecyclerViewAdapter`，最大的优点在于两者可以分开使用，**可自定义的刷新头部**、**可自定义的加载更多**、**不足第一屏上拉才加载更多**、**可结合SwipeRefreshLayout或其他刷新控件**等。
 
-## 特性
+## 2 特性
 - 1.支持 下拉刷新、加载更多
 - 2.可随意切换 自带下拉刷新布局 / SwipeRefreshLayout
 - 3.加载更多机制：手动上拉才执行加载更多
@@ -16,13 +16,13 @@
 - 10.可添加万能分隔线（LinearLayout / GridLayout / StaggeredGridLayout）
 - 11.默认使用AndoridX，且支持Support
 
-## 主要类介绍
-### ByRecyclerView
+## 3 主要类介绍
+### 3.1 ByRecyclerView
  - addHeaderView/addFooterView
  - setEmptyView
  - 设置下拉刷新
  - 设置加载更多
-### Adapter
+### 3.2 Adapter
  - BaseByRecyclerViewAdapter - 万能适配器
  - BaseRecyclerAdapter - 单个item类型适配器
 
