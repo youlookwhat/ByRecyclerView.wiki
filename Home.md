@@ -43,7 +43,7 @@ allprojects {
 ```
 dependencies {
 	implementation 'com.github.youlookwhat:ByRecyclerView:1.0.8'         // 默认AndroidX版本
-	implementation "com.github.youlookwhat:ByRecyclerView:1.0.8-support" // support版本引入
+	implementation "com.github.youlookwhat:ByRecyclerView:1.0.9-support" // support版本引入
 }
 ```
 ### 1.2 极速设置
@@ -59,15 +59,15 @@ dependencies {
 
  - 使用BaseRecyclerAdapter
 ```java
-public class OneTypeAdapter extends BaseRecyclerAdapter<DataItemBean> {
+public class OneTypeAdapter extends BaseRecyclerAdapter<String> {
 
-    public OneTypeAdapter(List<DataItemBean> data) {
+    public OneTypeAdapter(List<String> data) {
         super(R.layout.item_main, data);
     }
 
     @Override
-    protected void bindView(BaseByViewHolder<DataItemBean> holder, DataItemBean bean, int position) {
-        holder.setText(R.id.view_bottom, bean.getTitle());
+    protected void bindView(BaseByViewHolder<String> holder, String bean, int position) {
+        holder.setText(R.id.view_bottom, bean);
     }
 }
 
