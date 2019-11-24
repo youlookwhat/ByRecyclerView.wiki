@@ -88,8 +88,61 @@ mRecyclerView.setOnLoadMoreListener(new ByRecyclerView.OnLoadMoreListener() {
 ```
 
 ## 2 ByRecyclerView
-> 集合下拉刷新、加载更多、添加/移除HeaderView或FooterView、设置EmptyView
+> 集合下拉刷新、加载更多、添加/移除HeaderView或FooterView、设置EmptyView等，也可以使用自己定义的BaseAdapter
 
+### 2.1 使用自带下拉刷新
+> 默认关闭，设置监听后标明启用。也可手动再设置关闭。
 
+```java
+mRecyclerView.setOnRefreshListener(new ByRecyclerView.OnRefreshListener() {
+    @Override
+    public void onRefresh() {
+        mAdapter.setNewData(list);  // 设置及刷新数据
+    }
+});
+
+// 需要在设置监听后设置，设置监听会开启自动刷新
+mRecyclerView.setRefreshEnabled(false); 
+
+mRecyclerView.setRefreshing(true);  // 手动启动刷新
+mRecyclerView.setRefreshing(false); // 取消刷新重置参数，包括加载更多的参数
+```
+### 2.2 使用加载更多
+> 设置监听即表示开启加载更多。不设置默认不开启。
+
+```java
+// 想要使用加载更多，必须设置监听或将加载更多开关打开。
+// 只打开开关不设置加载更多监听，多出现在只想在列表最后设置`没有更多数据了`的布局。
+mRecyclerView.setLoadMoreEnabled(true);
+
+mRecyclerView.setOnLoadMoreListener(new ByRecyclerView.OnLoadMoreListener() {
+    @Override
+    public void onLoadMore() {
+         mAdapter.addData(list);            // 设置及刷新数据(对应adapter方法)
+         mRecyclerView.loadMoreComplete();  // 加载更多完成 
+         mRecyclerView.loadMoreEnd();       // 没有更多内容了
+         mRecyclerView.loadMoreFail();      // 加载更多失败(点击或再次上拉都会再次调用加载更多接口)
+    }
+});
+```
+### 2.3 添加item点击事件
+```java
+mRecyclerView.setOnItemClickListener(new ByRecyclerView.OnItemClickListener() {
+    @Override
+    public void onClick(View v, int position) {
+        DataItemBean itemData = mAdapter.getItemData(position);// 通过adapter获取对应position的数据
+    }
+});
+```
+
+### 2.4 添加item长按事件
+```java
+mRecyclerView.setOnItemLongClickListener(new ByRecyclerView.OnItemLongClickListener() {
+    @Override
+    public boolean onLongClick(View v, int position) {
+        return false;
+    }
+});
+```
 
 ----待续
