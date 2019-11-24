@@ -123,7 +123,7 @@ mRecyclerView.setOnLoadMoreListener(new ByRecyclerView.OnLoadMoreListener() {
          mRecyclerView.loadMoreEnd();       // 没有更多内容了
          mRecyclerView.loadMoreFail();      // 加载更多失败(点击或再次上拉都会再次调用加载更多接口)
     }
-});
+}, delayMillis);// delayMillis: 延迟多少毫秒调用接口
 ```
 ### 2.3 添加item点击事件
 ```java
