@@ -10,7 +10,7 @@
  - 2.5 [addHeaderView、addFooterView][9]
  - 2.6 [setEmptyView][10]
  - 2.7 [设置不满一屏不加载][11]
- - 2.8 [设置加载更多布局底部padding][12]
+ - 2.8 [设置加载更多底部padding][12]
  - 2.9 [自定义下拉刷新 或 加载更多布局][13]
 
 
