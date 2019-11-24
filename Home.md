@@ -145,4 +145,52 @@ mRecyclerView.setOnItemLongClickListener(new ByRecyclerView.OnItemLongClickListe
 });
 ```
 
+### 2.5 addHeaderView 、 addFooterView
+> 可传入View或对应布局layout
+
+```java
+// add
+recyclerView.addHeaderView(getView() / layoutId);
+recyclerView.addFooterView(getView() / layoutId));
+// remove
+recyclerView.removeHeaderView(getView() / layoutId));
+recyclerView.removeFooterView(getView() / layoutId));
+// removeAll
+recyclerView.removeAllHeaderView();
+recyclerView.removeAllFooterView();
+
+// 不显示headerView或footerView，调用后需要刷新adapter
+recyclerView.setHeaderViewEnabled(false);
+recyclerView.setFootViewEnabled(false);
+```
+
+### 2.6 setEmptyView(空布局、加载中布局、错误布局)
+> loadingView / emptyView / errorView 只会存在一个，所以调用这个方法即可
+
+```java
+recyclerView.setEmptyView(getView() / layoutId);
+
+// 不显示emptyView，调用后需要刷新adapter
+recyclerView.setEmptyViewEnabled(false);
+```
+
+### 2.7 设置不满一屏不加载
+```java
+recyclerView.setNotFullScreenNoLoadMore();
+```
+### 2.8 设置加载更多布局底部padding
+```java
+// 为了底部透明显示
+recyclerView.setLoadingMoreBottomHeight(50);
+```
+
+
+### 2.9 自定义下拉刷新 或 加载更多布局
+```java
+recyclerView.setLoadingMoreView(new NeteaseLoadMoreView(this));
+recyclerView.setRefreshHeaderView(new NeteaseRefreshHeaderView(this));
+```
+
+
+
 ----待续
