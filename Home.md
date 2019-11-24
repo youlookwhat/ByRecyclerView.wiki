@@ -144,27 +144,37 @@ mRecyclerView.setOnItemLongClickListener(new ByRecyclerView.OnItemLongClickListe
     }
 });
 ```
-
-### 2.5 addHeaderView 、 addFooterView
-> 可传入View或对应布局layout
+### 2.5 addHeaderView(多type)
+> 每一个headerView都将对应一个viewType，这将可以通过headerView实现锚点的效果。可传入View或对应布局layout
 
 ```java
 // add
 recyclerView.addHeaderView(getView() / layoutId);
-recyclerView.addFooterView(getView() / layoutId));
 // remove
 recyclerView.removeHeaderView(getView() / layoutId));
-recyclerView.removeFooterView(getView() / layoutId));
 // removeAll
 recyclerView.removeAllHeaderView();
+
+// 不显示headerView，调用后需要刷新adapter
+recyclerView.setHeaderViewEnabled(false);
+```
+
+### 2.6 addFooterView
+> 多个footerView只是单一的viewType；可传入View或对应布局layout。
+
+```java
+// add
+recyclerView.addFooterView(getView() / layoutId));
+// remove
+recyclerView.removeFooterView(getView() / layoutId));
+// removeAll
 recyclerView.removeAllFooterView();
 
-// 不显示headerView或footerView，调用后需要刷新adapter
-recyclerView.setHeaderViewEnabled(false);
+// 不显示footerView，调用后需要刷新adapter
 recyclerView.setFootViewEnabled(false);
 ```
 
-### 2.6 setEmptyView(空布局、加载中布局、错误布局)
+### 2.7 setEmptyView(空布局、加载中布局、错误布局)
 > loadingView / emptyView / errorView 只会存在一个，所以调用这个方法即可
 
 ```java
@@ -174,23 +184,21 @@ recyclerView.setEmptyView(getView() / layoutId);
 recyclerView.setEmptyViewEnabled(false);
 ```
 
-### 2.7 设置不满一屏不加载
+### 2.8 设置不满一屏不加载
 ```java
 recyclerView.setNotFullScreenNoLoadMore();
 ```
-### 2.8 设置加载更多布局底部padding
+### 2.9 设置加载更多布局底部padding
 ```java
 // 为了底部透明显示
 recyclerView.setLoadingMoreBottomHeight(50);
 ```
 
-
-### 2.9 自定义下拉刷新 或 加载更多布局
+### 2.10 自定义下拉刷新 或 加载更多布局
 ```java
 recyclerView.setLoadingMoreView(new NeteaseLoadMoreView(this));
 recyclerView.setRefreshHeaderView(new NeteaseRefreshHeaderView(this));
 ```
-
 
 
 ----待续
