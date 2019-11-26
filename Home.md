@@ -108,6 +108,7 @@ mRecyclerView.setRefreshing(true);  // 手动启动刷新
 mRecyclerView.setRefreshing(false); // 取消刷新重置参数，包括加载更多的参数
 ```
 ### 2.2 使用加载更多
+> 刷新机制：不满一屏上拉加载更多，满一屏后触底加载更多。
 > 设置监听即表示开启加载更多。不设置默认不开启。
 
 ```java
