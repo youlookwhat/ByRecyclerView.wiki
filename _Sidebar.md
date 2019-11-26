@@ -7,7 +7,7 @@
  - 2.2 [使用加载更多][6]
  - 2.3 [添加item点击事件][7]
  - 2.4 [添加item长按事件][8]
- - 2.5 [addHeaderView][9]
+ - 2.5 [addHeaderView(多type)][9]
  - 2.6 [addFooterView][10]
  - 2.7 [setEmptyView][11]
  - 2.8 [设置不满一屏不加载][12]
