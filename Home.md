@@ -9,7 +9,7 @@
 - 3.加载更多机制：手动上拉才执行加载更多
 - 4.可设置自定义 下拉刷新布局 和 加载更多布局
 - 5.添加/移除 HeaderView、FooterView
-- 6.设置空布局 EmptyView
+- 6.设置各种状态布局 EmptyView / LoadingView / ErrorView
 - 7.添加item的点击/长按事件
 - 8.优化过的BaseAdapter (RecyclerView / ListView)，减少大量代码
 - 9.Adapter结合DataBinding使用 (RecyclerView / ListView)
@@ -175,14 +175,14 @@ recyclerView.removeAllFooterView();
 recyclerView.setFootViewEnabled(false);
 ```
 
-### 2.7 setEmptyView(空布局、加载中布局、错误布局)
+### 2.7 setStateView(空布局、加载中布局、错误布局)
 > loadingView / emptyView / errorView 只会存在一个，所以调用这个方法即可
 
 ```java
-recyclerView.setEmptyView(getView() / layoutId);
+recyclerView.setStateView(getView() / layoutId);
 
-// 不显示emptyView，调用后需要刷新adapter
-recyclerView.setEmptyViewEnabled(false);
+// 不显示stateView，调用后需要刷新adapter
+recyclerView.setStateViewEnabled(false);
 ```
 
 ### 2.8 设置不满一屏不加载
