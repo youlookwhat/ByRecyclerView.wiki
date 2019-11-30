@@ -9,7 +9,7 @@
  - 2.4 [添加item长按事件][8]
  - 2.5 [addHeaderView(多type)][9]
  - 2.6 [addFooterView][10]
- - 2.7 [setEmptyView][11]
+ - 2.7 [setStateView(多种状态)][11]
  - 2.8 [设置不满一屏不加载][12]
  - 2.9 [设置加载更多底部padding][13]
  - 2.10 [自定义下拉刷新 或 加载更多布局][14]
@@ -26,7 +26,7 @@
 [8]:https://github.com/youlookwhat/ByRecyclerView/wiki#24-%E6%B7%BB%E5%8A%A0item%E9%95%BF%E6%8C%89%E4%BA%8B%E4%BB%B6
 [9]:https://github.com/youlookwhat/ByRecyclerView/wiki#25-addheaderview%E5%A4%9Atype
 [10]:https://github.com/youlookwhat/ByRecyclerView/wiki#26-addfooterview
-[11]:https://github.com/youlookwhat/ByRecyclerView/wiki#27-setemptyview%E7%A9%BA%E5%B8%83%E5%B1%80%E5%8A%A0%E8%BD%BD%E4%B8%AD%E5%B8%83%E5%B1%80%E9%94%99%E8%AF%AF%E5%B8%83%E5%B1%80
+[11]:https://github.com/youlookwhat/ByRecyclerView/wiki#27-setstateview%E7%A9%BA%E5%B8%83%E5%B1%80%E5%8A%A0%E8%BD%BD%E4%B8%AD%E5%B8%83%E5%B1%80%E9%94%99%E8%AF%AF%E5%B8%83%E5%B1%80
 [12]:https://github.com/youlookwhat/ByRecyclerView/wiki#28-%E8%AE%BE%E7%BD%AE%E4%B8%8D%E6%BB%A1%E4%B8%80%E5%B1%8F%E4%B8%8D%E5%8A%A0%E8%BD%BD
 [13]:https://github.com/youlookwhat/ByRecyclerView/wiki#29-%E8%AE%BE%E7%BD%AE%E5%8A%A0%E8%BD%BD%E6%9B%B4%E5%A4%9A%E5%B8%83%E5%B1%80%E5%BA%95%E9%83%A8padding
 [14]:https://github.com/youlookwhat/ByRecyclerView/wiki#210-%E8%87%AA%E5%AE%9A%E4%B9%89%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0-%E6%88%96-%E5%8A%A0%E8%BD%BD%E6%9B%B4%E5%A4%9A%E5%B8%83%E5%B1%80
