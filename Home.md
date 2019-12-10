@@ -202,7 +202,7 @@ recyclerView.setRefreshHeaderView(new NeteaseRefreshHeaderView(this));
 ```
 
 ### 2.11 给子View的添加点击/长按事件
-首先需要在Viewholder里添加对应事件：
+首先需要在ViewHolder里添加对应事件：
 ```java
 holder.setByRecyclerView(getRecyclerView())
         .addOnClickListener(R.id.tv_text)       // 点击事件
@@ -347,7 +347,7 @@ holder.setByRecyclerView(getRecyclerView())
         .addOnLongClickListener(R.id.tv_text);  // 设置子view的长按事件
 ```
 
-### 3.4 BaseBindingHolder
+### 3.5 BaseBindingHolder
 > 使用databinding，继承BaseByViewHolder实现的ViewHolder，有所有`BaseByViewHolder`的特性，并可直接使用`binding.`
 
 ```java
