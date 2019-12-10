@@ -254,9 +254,9 @@ recyclerView.setOnItemChildLongClickListener(new ByRecyclerView.OnItemChildLongC
  - 因为databinding是在编译时生成对应xml文件的类，所以需要使用者拷贝项目中的`binding`文件夹里的类。
 
 ### 3.1 BaseByRecyclerViewAdapter
-> 所有Adapter的超类，集成实现的有`BaseRecyclerAdapter`、`BaseBindingAdapter`。
+> 所有Adapter的超类，继承实现的有`BaseRecyclerAdapter`、`BaseBindingAdapter`。
 
-此Adapter使用者可以直接集继承实现任意效果，包括多布局和单布局类型。
+此Adapter使用者可以直接继承实现任意效果，包括多布局和单布局类型。
 其中多类型实现示例：
 
 ```java
