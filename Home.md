@@ -201,5 +201,158 @@ recyclerView.setLoadingMoreView(new NeteaseLoadMoreView(this));
 recyclerView.setRefreshHeaderView(new NeteaseRefreshHeaderView(this));
 ```
 
+### 2.11 给子View的添加点击/长按事件
+首先需要在Viewholder里添加对应事件：
+```java
+holder.setByRecyclerView(getRecyclerView())
+        .addOnClickListener(R.id.tv_text)       // 点击事件
+        .addOnLongClickListener(R.id.tv_text);  // 长按事件
+```
+
+然后给recyclerView设置对应监听：
+```java
+// 子View点击事件
+recyclerView.setOnItemChildClickListener(new ByRecyclerView.OnItemChildClickListener() {
+    @Override
+    public void onItemChildClick(View view, int position) {
+        switch (view.getId()) {
+            case R.id.tv_text:
+                break;
+            default:
+                break;
+        }
+    }
+});
+// 子View长按事件
+recyclerView.setOnItemChildLongClickListener(new ByRecyclerView.OnItemChildLongClickListener() {
+    @Override
+    public boolean onItemChildLongClick(View view, int position) {
+        switch (view.getId()) {
+            case R.id.tv_text:
+                break;
+            default:
+                break;
+        }
+        return false;
+    }
+});
+```
+
+## 3 BaseAdapter
+目前有三种Adapter，两种ViewHolder:
+ - BaseByRecyclerViewAdapter(所有adapter超类)
+ - BaseRecyclerAdapter (单类型极简adapter)
+ - BaseBindingAdapter (使用了databinding的单类型极简adapter)
+ - BaseByViewHolder (所有ViewHolder超类)
+ - BaseBindingHolder (使用了databinding的ViewHolder)
+
+简单点说：
+ - 多类型展示使用`BaseByRecyclerViewAdapter`，其中使用的ViewHolder可以是`BaseByViewHolder`或`BaseBindingHolder`
+ - 单类型展示使用`BaseRecyclerAdapter`或`BaseBindingAdapter`，区别是后者使用了`databinding`
+
+注意：
+ - 因为databinding是在编译时生成对应xml文件的类，所以需要使用者拷贝项目中的`binding`文件夹里的类。
+
+### 3.1 BaseByRecyclerViewAdapter
+> 所有Adapter的超类，集成实现的有`BaseRecyclerAdapter`、`BaseBindingAdapter`。
+
+此Adapter使用者可以直接集继承实现任意效果，包括多布局和单布局类型。
+其中多类型实现示例：
+
+```java
+public class MultiAdapter extends BaseByRecyclerViewAdapter<DataItemBean, BaseByViewHolder<DataItemBean>> {
+
+    @NonNull
+    @Override
+    public BaseByViewHolder<DataItemBean> onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        if (11 == viewType) {
+            return new ViewHolder2(parent, R.layout.layout_footer_view);
+        } else {
+            return new ViewHolder(parent, R.layout.layout_empty);
+        }
+    }
+
+    private class ViewHolder2 extends BaseBindingHolder<DataItemBean, LayoutFooterViewBinding> {
+        ViewHolder2(ViewGroup viewGroup, int layoutId) {
+            super(viewGroup, layoutId);
+        }
+
+        @Override
+        protected void onBindingView(BaseBindingHolder holder, DataItemBean bean, int position) {
+        }
+    }
+
+    private class ViewHolder extends BaseBindingHolder<DataItemBean, LayoutEmptyBinding> {
+        ViewHolder(ViewGroup viewGroup, int layoutId) {
+            super(viewGroup, layoutId);
+        }
+
+        @Override
+        protected void onBindingView(BaseBindingHolder holder, DataItemBean bean, int position) {
+        }
+    }
+}
+```
+
+### 3.2 BaseRecyclerAdapter
+> 单类型极简实现，不含databinding
+
+```java
+public class OneTypeAdapter extends BaseRecyclerAdapter<DataItemBean> {
+
+    public OneTypeAdapter(List<DataItemBean> data) {
+        super(R.layout.item_main, data);
+    }
+
+    @Override
+    protected void bindView(BaseByViewHolder<DataItemBean> holder, DataItemBean bean, int position) {
+        holder.setByRecyclerView(getRecyclerView())
+                .setText(R.id.tv_text, bean.getTitle())
+                .addOnClickListener(R.id.tv_text)
+                .addOnLongClickListener(R.id.tv_text);
+    }
+
+}
+```
+
+### 3.3 BaseBindingAdapter
+> 单类型极简adapter，使用了databinding
+
+```java
+public class DataAdapter extends BaseBindingAdapter<DataItemBean, ItemHomeBinding> {
+
+    public DataAdapter() {
+        super(R.layout.item_home);
+    }
+
+    public DataAdapter(List<DataItemBean> data) {
+        super(R.layout.item_home, data);
+    }
+
+    @Override
+    protected void bindView(BaseBindingHolder holder, ItemHomeBinding binding, DataItemBean bean, int position) {
+        binding.tvText.setText(bean.getTitle() + ": " + position);
+    }
+
+}
+```
+
+### 3.4 BaseByViewHolder
+> 所有ViewHolder超类，内置setText()等多种方法。可配合`BaseByRecyclerViewAdapter`使用。
+
+```java
+holder.setByRecyclerView(getRecyclerView())
+        .setText(R.id.tv_text, bean.getTitle())
+        .addOnClickListener(R.id.tv_text)       // 设置子view的点击事件
+        .addOnLongClickListener(R.id.tv_text);  // 设置子view的长按事件
+```
+
+### 3.4 BaseBindingHolder
+> 使用databinding，继承BaseByViewHolder实现的ViewHolder，有所有`BaseByViewHolder`的特性，并可直接使用`binding.`
+
+```java
+binding.tvSort.setText(position + 1 + "、 ");
+binding.tvText.setText(bean.getTitle());
+```
 
 ----待续
