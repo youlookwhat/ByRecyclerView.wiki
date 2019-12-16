@@ -13,6 +13,14 @@
  - 2.8 [设置不满一屏不加载][12]
  - 2.9 [设置加载更多底部padding][13]
  - 2.10 [自定义下拉刷新 或 加载更多布局][14]
+ - 2.11 [给子View的添加点击/长按事件][15]
+
+#### 3 [BaseAdapter][30]
+ - 3.1 [BaseByRecyclerViewAdapter][31]
+ - 3.2 [BaseRecyclerAdapter][32]
+ - 3.3 [BaseBindingAdapter][33]
+ - 3.4 [BaseByViewHolder][34]
+ - 3.5 [BaseBindingHolder][35]
 
 
 [1]:https://github.com/youlookwhat/ByRecyclerView/wiki#1-%E5%BC%95%E5%85%A5%E5%8F%8A%E6%9E%81%E9%80%9F%E8%AE%BE%E7%BD%AE
@@ -30,3 +38,11 @@
 [12]:https://github.com/youlookwhat/ByRecyclerView/wiki#28-%E8%AE%BE%E7%BD%AE%E4%B8%8D%E6%BB%A1%E4%B8%80%E5%B1%8F%E4%B8%8D%E5%8A%A0%E8%BD%BD
 [13]:https://github.com/youlookwhat/ByRecyclerView/wiki#29-%E8%AE%BE%E7%BD%AE%E5%8A%A0%E8%BD%BD%E6%9B%B4%E5%A4%9A%E5%B8%83%E5%B1%80%E5%BA%95%E9%83%A8padding
 [14]:https://github.com/youlookwhat/ByRecyclerView/wiki#210-%E8%87%AA%E5%AE%9A%E4%B9%89%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0-%E6%88%96-%E5%8A%A0%E8%BD%BD%E6%9B%B4%E5%A4%9A%E5%B8%83%E5%B1%80
+[15]:https://github.com/youlookwhat/ByRecyclerView/wiki#211-%E7%BB%99%E5%AD%90view%E7%9A%84%E6%B7%BB%E5%8A%A0%E7%82%B9%E5%87%BB%E9%95%BF%E6%8C%89%E4%BA%8B%E4%BB%B6
+
+[30]:https://github.com/youlookwhat/ByRecyclerView/wiki#3-baseadapter
+[31]:https://github.com/youlookwhat/ByRecyclerView/wiki#31-basebyrecyclerviewadapter
+[32]:https://github.com/youlookwhat/ByRecyclerView/wiki#32-baserecycleradapter
+[33]:https://github.com/youlookwhat/ByRecyclerView/wiki#33-basebindingadapter
+[34]:https://github.com/youlookwhat/ByRecyclerView/wiki#34-basebyviewholder
+[35]:https://github.com/youlookwhat/ByRecyclerView/wiki#35-basebindingholder
