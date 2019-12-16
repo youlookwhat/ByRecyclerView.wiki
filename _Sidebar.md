@@ -16,7 +16,7 @@
  - 2.11 [给子View的添加点击/长按事件][15]
 
 #### 3 [BaseAdapter][30]
- - 3.1 [BaseByRecyclerViewAdapter][31]
+ - 3.1[BaseByRecyclerViewAdapter][31]
  - 3.2 [BaseRecyclerAdapter][32]
  - 3.3 [BaseBindingAdapter][33]
  - 3.4 [BaseByViewHolder][34]
