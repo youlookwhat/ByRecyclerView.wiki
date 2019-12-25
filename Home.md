@@ -204,9 +204,8 @@ recyclerView.setRefreshHeaderView(new NeteaseRefreshHeaderView(this));
 ### 2.11 给子View的添加点击/长按事件
 首先需要在ViewHolder里添加对应事件：
 ```java
-holder.setByRecyclerView(getRecyclerView())
-        .addOnClickListener(R.id.tv_text)       // 点击事件
-        .addOnLongClickListener(R.id.tv_text);  // 长按事件
+holder.addOnClickListener(R.id.tv_text)       // 点击事件
+      .addOnLongClickListener(R.id.tv_text);  // 长按事件
 ```
 
 然后给recyclerView设置对应监听：
@@ -306,10 +305,9 @@ public class OneTypeAdapter extends BaseRecyclerAdapter<DataItemBean> {
 
     @Override
     protected void bindView(BaseByViewHolder<DataItemBean> holder, DataItemBean bean, int position) {
-        holder.setByRecyclerView(getRecyclerView())
-                .setText(R.id.tv_text, bean.getTitle())
-                .addOnClickListener(R.id.tv_text)
-                .addOnLongClickListener(R.id.tv_text);
+        holder.setText(R.id.tv_text, bean.getTitle())
+              .addOnClickListener(R.id.tv_text)
+              .addOnLongClickListener(R.id.tv_text);
     }
 
 }
@@ -341,10 +339,9 @@ public class DataAdapter extends BaseBindingAdapter<DataItemBean, ItemHomeBindin
 > 所有ViewHolder超类，内置setText()等多种方法。可配合`BaseByRecyclerViewAdapter`使用。
 
 ```java
-holder.setByRecyclerView(getRecyclerView())
-        .setText(R.id.tv_text, bean.getTitle())
-        .addOnClickListener(R.id.tv_text)       // 设置子view的点击事件
-        .addOnLongClickListener(R.id.tv_text);  // 设置子view的长按事件
+holder.setText(R.id.tv_text, bean.getTitle())
+      .addOnClickListener(R.id.tv_text)       // 设置子view的点击事件
+      .addOnLongClickListener(R.id.tv_text);  // 设置子view的长按事件
 ```
 
 ### 3.5 BaseBindingHolder
