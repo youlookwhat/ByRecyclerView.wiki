@@ -254,6 +254,8 @@ recyclerView.setOnItemChildLongClickListener(new ByRecyclerView.OnItemChildLongC
 ```
 
 ## 3 BaseAdapter
+![png_adapter_uml.png](https://github.com/youlookwhat/ByRecyclerView/blob/master/art/png_adapter_uml.png?raw=true)
+
 目前有三种Adapter，两种ViewHolder:
  - BaseByRecyclerViewAdapter(所有adapter超类)
  - BaseRecyclerAdapter (单类型极简adapter)
@@ -269,11 +271,43 @@ recyclerView.setOnItemChildLongClickListener(new ByRecyclerView.OnItemChildLongC
  - 因为databinding是在编译时生成对应xml文件的类，所以需要使用者拷贝项目中的[binding](https://github.com/youlookwhat/ByRecyclerView/tree/master/app/src/main/java/me/jingbin/byrecyclerview/binding)文件夹里的类。
 
 
-### 3.1 BaseByRecyclerViewAdapter
-> 所有Adapter的超类，继承实现的有`BaseRecyclerAdapter`、`BaseBindingAdapter`。
+### 3.1 单类型列表极简实现
+```java
+public class OneTypeAdapter extends BaseRecyclerAdapter<DataItemBean> {
 
-此Adapter使用者可以直接继承实现任意效果，包括多布局和单布局类型。
-其中多类型实现示例：
+    public OneTypeAdapter(List<DataItemBean> data) {
+        super(R.layout.item_main, data);
+    }
+
+    @Override
+    protected void bindView(BaseByViewHolder<DataItemBean> holder, DataItemBean bean, int position) {
+        holder.setText(R.id.tv_text, bean.getTitle())
+              .addOnClickListener(R.id.tv_text)       // 子view点击事件
+              .addOnLongClickListener(R.id.tv_text);  // 子view长按事件
+    }
+}
+```
+### 3.2 单类型列表(databinding)
+```java
+public class DataAdapter extends BaseBindingAdapter<DataItemBean, ItemHomeBinding> {
+
+    public DataAdapter() {
+        super(R.layout.item_home);
+    }
+
+    public DataAdapter(List<DataItemBean> data) {
+        super(R.layout.item_home, data);
+    }
+
+    @Override
+    protected void bindView(BaseBindingHolder holder, ItemHomeBinding binding, DataItemBean bean, int position) {
+        binding.tvText.setText(bean.getTitle() + ": " + position);
+    }
+}
+```
+
+### 3.3 多类型列表实现
+> 使用 BaseByRecyclerViewAdapter 结合 BaseBindingHolder 或 BaseByViewHolder
 
 ```java
 public class MultiAdapter extends BaseByRecyclerViewAdapter<DataItemBean, BaseByViewHolder<DataItemBean>> {
@@ -295,6 +329,7 @@ public class MultiAdapter extends BaseByRecyclerViewAdapter<DataItemBean, BaseBy
 
         @Override
         protected void onBindingView(BaseBindingHolder holder, DataItemBean bean, int position) {
+            holder.setText(R.id.tv_text, bean.getTitle());
         }
     }
 
@@ -305,68 +340,10 @@ public class MultiAdapter extends BaseByRecyclerViewAdapter<DataItemBean, BaseBy
 
         @Override
         protected void onBindingView(BaseBindingHolder holder, DataItemBean bean, int position) {
+           binding.tvText.setText(bean.getTitle());
         }
     }
 }
-```
-
-### 3.2 BaseRecyclerAdapter
-> 单类型极简实现，不含databinding
-
-```java
-public class OneTypeAdapter extends BaseRecyclerAdapter<DataItemBean> {
-
-    public OneTypeAdapter(List<DataItemBean> data) {
-        super(R.layout.item_main, data);
-    }
-
-    @Override
-    protected void bindView(BaseByViewHolder<DataItemBean> holder, DataItemBean bean, int position) {
-        holder.setText(R.id.tv_text, bean.getTitle())
-              .addOnClickListener(R.id.tv_text)
-              .addOnLongClickListener(R.id.tv_text);
-    }
-
-}
-```
-
-### 3.3 BaseBindingAdapter
-> 单类型极简adapter，使用了databinding
-
-```java
-public class DataAdapter extends BaseBindingAdapter<DataItemBean, ItemHomeBinding> {
-
-    public DataAdapter() {
-        super(R.layout.item_home);
-    }
-
-    public DataAdapter(List<DataItemBean> data) {
-        super(R.layout.item_home, data);
-    }
-
-    @Override
-    protected void bindView(BaseBindingHolder holder, ItemHomeBinding binding, DataItemBean bean, int position) {
-        binding.tvText.setText(bean.getTitle() + ": " + position);
-    }
-
-}
-```
-
-### 3.4 BaseByViewHolder
-> 所有ViewHolder超类，内置setText()等多种方法。可配合`BaseByRecyclerViewAdapter`使用。
-
-```java
-holder.setText(R.id.tv_text, bean.getTitle())
-      .addOnClickListener(R.id.tv_text)       // 设置子view的点击事件
-      .addOnLongClickListener(R.id.tv_text);  // 设置子view的长按事件
-```
-
-### 3.5 BaseBindingHolder
-> 使用databinding，继承BaseByViewHolder实现的ViewHolder，有所有`BaseByViewHolder`的特性，并可直接使用`binding.`
-
-```java
-binding.tvSort.setText(position + 1 + "、 ");
-binding.tvText.setText(bean.getTitle());
 ```
 
 ----待续
