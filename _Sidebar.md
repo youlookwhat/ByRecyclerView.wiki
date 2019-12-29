@@ -18,11 +18,9 @@
  - 2.13 [添加子View的长按事件][17]
 
 #### 3 [BaseAdapter][30]
- - 3.1[BaseByRecyclerViewAdapter][31]
- - 3.2 [BaseRecyclerAdapter][32]
- - 3.3 [BaseBindingAdapter][33]
- - 3.4 [BaseByViewHolder][34]
- - 3.5 [BaseBindingHolder][35]
+ - 3.1 [单类型列表][31]
+ - 3.2 [单类型列表(databinding)][32]
+ - 3.3 [多类型列表实现][33]
 
 
 [1]:https://github.com/youlookwhat/ByRecyclerView/wiki#1-%E5%BC%95%E5%85%A5%E5%8F%8A%E6%9E%81%E9%80%9F%E8%AE%BE%E7%BD%AE
@@ -45,8 +43,6 @@
 [17]:https://github.com/youlookwhat/ByRecyclerView/wiki#213-%E6%B7%BB%E5%8A%A0%E5%AD%90view%E7%9A%84%E9%95%BF%E6%8C%89%E4%BA%8B%E4%BB%B6
 
 [30]:https://github.com/youlookwhat/ByRecyclerView/wiki#3-baseadapter
-[31]:https://github.com/youlookwhat/ByRecyclerView/wiki#31-basebyrecyclerviewadapter
-[32]:https://github.com/youlookwhat/ByRecyclerView/wiki#32-baserecycleradapter
-[33]:https://github.com/youlookwhat/ByRecyclerView/wiki#33-basebindingadapter
-[34]:https://github.com/youlookwhat/ByRecyclerView/wiki#34-basebyviewholder
-[35]:https://github.com/youlookwhat/ByRecyclerView/wiki#35-basebindingholder
+[31]:https://github.com/youlookwhat/ByRecyclerView/wiki#31-%E5%8D%95%E7%B1%BB%E5%9E%8B%E5%88%97%E8%A1%A8%E6%9E%81%E7%AE%80%E5%AE%9E%E7%8E%B0
+[32]:https://github.com/youlookwhat/ByRecyclerView/wiki#32-%E5%8D%95%E7%B1%BB%E5%9E%8B%E5%88%97%E8%A1%A8databinding
+[33]:https://github.com/youlookwhat/ByRecyclerView/wiki#33-%E5%A4%9A%E7%B1%BB%E5%9E%8B%E5%88%97%E8%A1%A8%E5%AE%9E%E7%8E%B0
