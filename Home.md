@@ -146,7 +146,7 @@ mRecyclerView.setOnItemLongClickListener(new ByRecyclerView.OnItemLongClickListe
 });
 ```
 ### 2.5 addHeaderView(多type)
-> 每一个headerView都将对应一个viewType，这将可以通过headerView实现锚点的效果。可传入View或对应布局layout
+> 每一个headerView都将对应一个viewType，这将可以通过headerView实现锚点的效果。可传入View或对应布局layout。注意：不可频繁的add和remove
 
 ```java
 // add
@@ -187,30 +187,40 @@ recyclerView.setStateViewEnabled(false);
 
 ### 2.8 设置不满一屏不加载
 ```java
+// 不满一屏无法上拉加载更多
 recyclerView.setNotFullScreenNoLoadMore();
 ```
-### 2.9 设置加载更多布局底部padding
+### 2.9 设置加载更多布局底部间距
+> 给加载更多底部增加一个高度，单位dp。这样的设计主要是为了底部如果有透明栏，加载更多布局不会被覆盖。
 ```java
 // 为了底部透明显示
 recyclerView.setLoadingMoreBottomHeight(50);
 ```
 
-### 2.10 自定义下拉刷新 或 加载更多布局
+### 2.10 自定义下拉刷新布局
+> 使用者可以根据项目需求自定义布局，需要继承`[BaseRefreshHeader](https://github.com/youlookwhat/ByRecyclerView/blob/master/ByRecyclerview/src/main/java/me/jingbin/library/BaseRefreshHeader.java)`
 ```java
-recyclerView.setLoadingMoreView(new NeteaseLoadMoreView(this));
+// 设置下拉刷新布局
 recyclerView.setRefreshHeaderView(new NeteaseRefreshHeaderView(this));
+
+仿网易云音乐Ios版下拉刷新布局示例：[NeteaseRefreshHeaderView](https://github.com/youlookwhat/ByRecyclerView/blob/master/app/src/main/java/me/jingbin/byrecyclerview/view/NeteaseRefreshHeaderView.java)
 ```
 
-### 2.11 给子View的添加点击/长按事件
-首先需要在ViewHolder里添加对应事件：
+### 2.11 自定义加载更多布局
+> 自定义加载中，无内容，失败的布局，继承 [BaseLoadMore](https://github.com/youlookwhat/ByRecyclerView/blob/master/ByRecyclerview/src/main/java/me/jingbin/library/BaseLoadMore.java)
 ```java
-holder.addOnClickListener(R.id.tv_text)       // 点击事件
-      .addOnLongClickListener(R.id.tv_text);  // 长按事件
+// 设置加载更多布局
+recyclerView.setLoadingMoreView(new NeteaseLoadMoreView(this));
+
+仿网易云音乐Ios版加载更多布局示例：[NeteaseLoadMoreView](https://github.com/youlookwhat/ByRecyclerView/blob/master/app/src/main/java/me/jingbin/byrecyclerview/view/NeteaseLoadMoreView.java)
 ```
 
-然后给recyclerView设置对应监听：
+### 2.12 添加子View的点击事件
 ```java
-// 子View点击事件
+// 首先需要在ViewHolder里添加点击事件
+holder.addOnClickListener(R.id.tv_text);
+
+// 然后给recyclerView设置点击监听
 recyclerView.setOnItemChildClickListener(new ByRecyclerView.OnItemChildClickListener() {
     @Override
     public void onItemChildClick(View view, int position) {
@@ -222,17 +232,23 @@ recyclerView.setOnItemChildClickListener(new ByRecyclerView.OnItemChildClickList
         }
     }
 });
-// 子View长按事件
-recyclerView.setOnItemChildLongClickListener(new ByRecyclerView.OnItemChildLongClickListener() {
+```
+
+### 2.12 添加子View的长按事件
+```java
+// 首先需要在ViewHolder里添加从长按事件
+holder.addOnLongClickListener(R.id.tv_text);
+
+// 然后给recyclerView设置长按监听
+recyclerView.setOnItemChildClickListener(new ByRecyclerView.OnItemChildClickListener() {
     @Override
-    public boolean onItemChildLongClick(View view, int position) {
+    public void onItemChildClick(View view, int position) {
         switch (view.getId()) {
             case R.id.tv_text:
                 break;
             default:
                 break;
         }
-        return false;
     }
 });
 ```
