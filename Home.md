@@ -322,13 +322,13 @@ public class MultiAdapter extends BaseByRecyclerViewAdapter<DataItemBean, BaseBy
         }
     }
 
-    private class ViewHolder2 extends BaseBindingHolder<DataItemBean, LayoutFooterViewBinding> {
+    private class ViewHolder2 extends BaseByViewHolder<DataItemBean> {
         ViewHolder2(ViewGroup viewGroup, int layoutId) {
             super(viewGroup, layoutId);
         }
 
         @Override
-        protected void onBindingView(BaseBindingHolder holder, DataItemBean bean, int position) {
+        protected void onBaseBindView(BaseByViewHolder<DataItemBean> holder, DataItemBean bean, int position) {
             holder.setText(R.id.tv_text, bean.getTitle());
         }
     }
