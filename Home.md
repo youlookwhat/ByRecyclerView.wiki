@@ -266,7 +266,8 @@ recyclerView.setOnItemChildLongClickListener(new ByRecyclerView.OnItemChildLongC
  - 单类型展示使用`BaseRecyclerAdapter`或`BaseBindingAdapter`，区别是后者使用了`databinding`
 
 注意：
- - 因为databinding是在编译时生成对应xml文件的类，所以需要使用者拷贝项目中的`binding`文件夹里的类。
+ - 因为databinding是在编译时生成对应xml文件的类，所以需要使用者拷贝项目中的[binding](https://github.com/youlookwhat/ByRecyclerView/tree/master/app/src/main/java/me/jingbin/byrecyclerview/binding)文件夹里的类。
+
 
 ### 3.1 BaseByRecyclerViewAdapter
 > 所有Adapter的超类，继承实现的有`BaseRecyclerAdapter`、`BaseBindingAdapter`。
