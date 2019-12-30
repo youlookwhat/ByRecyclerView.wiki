@@ -16,17 +16,6 @@
 - 10.可添加万能分隔线（LinearLayout / GridLayout / StaggeredGridLayout）
 - 11.默认使用AndoridX，且支持Support
 
-## 主要类介绍
-### ByRecyclerView
- - addHeaderView/addFooterView
- - setEmptyView
- - 设置下拉刷新
- - 设置加载更多
-### Adapter
- - BaseByRecyclerViewAdapter - 万能适配器
- - BaseRecyclerAdapter - 单个item类型适配器
- - BaseBindingAdapter  - 集合DataBinding的单个item类型适配器
-
 ## 1 引入及极速设置
 ### 1.1 引入
 先在 build.gradle 的 repositories 添加
