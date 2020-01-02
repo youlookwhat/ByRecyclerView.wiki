@@ -1,7 +1,7 @@
 <!--<div align=center><img width="350" height=“150” src="https://raw.githubusercontent.com/youlookwhat/ByRecyclerView/master/art/png_logo_byrecyclerview.png"/></div>-->
 
 ## 概述
-**ByRecyclerView**是一个用来处理App中列表展示的框架。它结合了`优化过的RecyclerView`和`多种BaseRecyclerViewAdapter`，最大的优点在于**两者可以分开使用**，**可自定义刷新头部**、**可自定义加载更多**、**不足第一屏上拉才加载更多**、**可结合SwipeRefreshLayout或其他刷新控件**等。
+**ByRecyclerView**是一个用来处理App中列表展示的框架。它最大的优点在于，`RecyclerView`和`Adatper`两者可以分开使用、自带刷新头布局或可使用SwipeRefreshLayout、不足第一屏上拉才加载更多。
 
 ## 特性
 - 1.支持 下拉刷新、加载更多
