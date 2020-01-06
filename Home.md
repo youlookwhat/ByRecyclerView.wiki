@@ -349,4 +349,55 @@ public class MultiAdapter extends BaseByRecyclerViewAdapter<DataItemBean, BaseBy
 }
 ```
 
-----待续
+## 3 ItemDecoration
+### 3.1 给LinearLayout设置分割线
+> 可设置`drawable`，也可以直接设置颜色，高度，左右间距。并可以设置头部和尾部不显示item的个数，例如添加了header，不想在此header下添加分割线，则可以通过`setHeaderNoShowDivider()`方法处理。具体实现类：[SpacesItemDecoration](https://github.com/youlookwhat/ByRecyclerView/blob/master/ByRecyclerview/src/main/java/me/jingbin/library/decoration/SpacesItemDecoration.java)。
+
+
+#### 3.1.1 设置drawable
+```java
+// 第二个参数表示 是纵向还是横向
+SpacesItemDecoration itemDecoration = new SpacesItemDecoration(this, SpacesItemDecoration.VERTICAL)
+        .setNoShowDivider(1, 1)  // 第一个参数：头部不显示分割线的个数，第二个参数：尾部不显示分割线的个数，默认为1
+        .setDrawable(R.drawable.shape_line);// 设置drawable文件
+
+recyclerView.addItemDecoration(itemDecoration);
+```
+
+#### 3.1.2 设置颜色、高度、间距等
+> 也可设置横向或纵向
+```java
+SpacesItemDecoration itemDecoration = new SpacesItemDecoration(this, SpacesItemDecoration.VERTICAL)
+        .setNoShowDivider(1, 1)
+        // 颜色，分割线间距，左边距(单位dp)，右边距(单位dp)
+        .setParam(R.color.colorBlue, 10, 70, 70);
+
+recyclerView.addItemDecoration(itemDecoration);
+```
+
+### 3.2 给宫格/瀑布流设置分割线
+> 可以设置两种风格的分割线，1.四周没有间距，2.四周有间距。也可以设置头部和尾部不显示item的个数，具体实现类：[GridSpaceItemDecoration](https://github.com/youlookwhat/ByRecyclerView/blob/master/ByRecyclerview/src/main/java/me/jingbin/library/decoration/GridSpaceItemDecoration.java)
+
+```java
+GridSpaceItemDecoration itemDecoration = new GridSpaceItemDecoration(3, 10, true)
+        .setNoShowSpace(1, 1);
+
+recyclerView.addItemDecoration(itemDecoration);
+```
+
+```java
+/**
+ * @param spanCount   item 每行个数
+ * @param spacing     item 间距
+ * @param includeEdge item 距屏幕周围是否也有间距
+ */
+public GridSpaceItemDecoration(int spanCount, int spacing, boolean includeEdge)
+
+/**
+ * 设置从哪个位置 结束设置间距
+ *
+ * @param startFromSize 一般为HeaderView的个数 + 刷新布局(不一定设置)
+ * @param endFromSize   默认为1，一般为FooterView的个数 + 加载更多布局(不一定设置)
+ */
+public GridSpaceItemDecoration setNoShowSpace(int startFromSize, int endFromSize)
+```
