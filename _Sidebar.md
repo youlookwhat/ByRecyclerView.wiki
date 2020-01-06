@@ -23,7 +23,7 @@
  - 3.3 [多类型列表实现][33]
 
 #### 4 [ItemDecoration][40]
- - 4.1 [给LinearLayout设置分割线][41]
+ - 4.1 [给线性布局设置分割线][41]
  - 4.2 [给宫格/瀑布流设置分割线][42]
 
 [1]:https://github.com/youlookwhat/ByRecyclerView/wiki#1-%E5%BC%95%E5%85%A5%E5%8F%8A%E6%9E%81%E9%80%9F%E8%AE%BE%E7%BD%AE
