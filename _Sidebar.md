@@ -22,6 +22,9 @@
  - 3.2 [单类型列表(databinding)][32]
  - 3.3 [多类型列表实现][33]
 
+#### 4 [ItemDecoration][40]
+ - 4.1 [给LinearLayout设置分割线][41]
+ - 4.2 [给宫格/瀑布流设置分割线][42]
 
 [1]:https://github.com/youlookwhat/ByRecyclerView/wiki#1-%E5%BC%95%E5%85%A5%E5%8F%8A%E6%9E%81%E9%80%9F%E8%AE%BE%E7%BD%AE
 [2]:https://github.com/youlookwhat/ByRecyclerView/wiki#11-%E5%BC%95%E5%85%A5
@@ -46,3 +49,7 @@
 [31]:https://github.com/youlookwhat/ByRecyclerView/wiki#31-%E5%8D%95%E7%B1%BB%E5%9E%8B%E5%88%97%E8%A1%A8%E6%9E%81%E7%AE%80%E5%AE%9E%E7%8E%B0
 [32]:https://github.com/youlookwhat/ByRecyclerView/wiki#32-%E5%8D%95%E7%B1%BB%E5%9E%8B%E5%88%97%E8%A1%A8databinding
 [33]:https://github.com/youlookwhat/ByRecyclerView/wiki#33-%E5%A4%9A%E7%B1%BB%E5%9E%8B%E5%88%97%E8%A1%A8%E5%AE%9E%E7%8E%B0
+
+[40]:https://github.com/youlookwhat/ByRecyclerView/wiki#4-itemdecoration
+[41]:https://github.com/youlookwhat/ByRecyclerView/wiki#41-%E7%BB%99linearlayout%E8%AE%BE%E7%BD%AE%E5%88%86%E5%89%B2%E7%BA%BF
+[42]:https://github.com/youlookwhat/ByRecyclerView/wiki#42-%E7%BB%99%E5%AE%AB%E6%A0%BC%E7%80%91%E5%B8%83%E6%B5%81%E8%AE%BE%E7%BD%AE%E5%88%86%E5%89%B2%E7%BA%BF
