@@ -240,7 +240,7 @@ recyclerView.setOnItemChildLongClickListener(new ByRecyclerView.OnItemChildLongC
 });
 ```
 
-## 3 BaseAdapter
+## 3 Adapter
 ![png_adapter_uml.png](https://github.com/youlookwhat/ByRecyclerView/blob/master/art/png_adapter_uml.png?raw=true)
 
 目前有三种Adapter，两种ViewHolder:
