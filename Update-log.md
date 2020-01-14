@@ -1,8 +1,11 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.14'
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.14-support' // support版本
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.15'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.15-support' // support版本
+
+## 1.0.15
+ - 优化destroy的操作
 
 ## 1.0.14
  - [修复] 添加瀑布流分割线的问题
