@@ -15,7 +15,7 @@
 - 11.默认使用AndoridX，且支持Support
 
 ## 1 引入及极速设置
-### 1.1 引入
+### 1.1 引入 [![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 先在 build.gradle 的 repositories 添加
 ```
 allprojects {
@@ -29,8 +29,8 @@ allprojects {
 然后在dependencies添加
 ```
 dependencies {
-	implementation 'com.github.youlookwhat:ByRecyclerView:1.0.9'         // 默认AndroidX版本
-	implementation "com.github.youlookwhat:ByRecyclerView:1.0.9-support" // support版本引入
+	implementation 'com.github.youlookwhat:ByRecyclerView:1.0.15'         // 默认AndroidX版本
+	implementation "com.github.youlookwhat:ByRecyclerView:1.0.15-support" // support版本引入
 }
 ```
 ### 1.2 极速设置
