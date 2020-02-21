@@ -12,7 +12,8 @@
 - 8.优化过的BaseAdapter (RecyclerView / ListView)，减少大量代码
 - 9.Adapter结合DataBinding使用 (RecyclerView / ListView)
 - 10.可添加万能分隔线（LinearLayout / GridLayout / StaggeredGridLayout）
-- 11.默认使用AndoridX，且支持Support
+- 11.可设置悬浮item，StickyView
+- 12.默认使用AndoridX，且支持Support
 
 ## 1 引入及极速设置
 ### 1.1 引入 [![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
@@ -145,6 +146,9 @@ recyclerView.removeAllHeaderView();
 
 // 不显示headerView，调用后需要刷新adapter
 recyclerView.setHeaderViewEnabled(false);
+
+// 获取view对应databinding，注意：recyclerView.getParent()
+LayoutHeaderViewBinding headerBinding = DataBindingUtil.inflate(LayoutInflater.from(this), R.layout.layout_header_view, (ViewGroup) binding.recyclerView.getParent(), false);
 ```
 
 ### 2.6 addFooterView
@@ -399,3 +403,31 @@ public GridSpaceItemDecoration(int spanCount, int spacing, boolean includeEdge)
  */
 public GridSpaceItemDecoration setNoShowSpace(int startFromSize, int endFromSize)
 ```
+
+## 5 设置StickyView
+
+1、使用StickyLinearLayoutManager，传入adapter
+
+```java
+StickyLinearLayoutManager layoutManager = new StickyLinearLayoutManager(getContext(), mAdapter);
+```
+2、在adapter里，将悬浮的item的ItemViewType设置为StickyHeaderHandler.TYPE_STICKY_VIEW
+
+```java
+    @Override
+    public int getItemViewType(int position) {
+        if (0 <= position && position < getData().size()) {
+            DataItemBean itemData = getItemData(position);
+            if ("title".equals(itemData.getType())) {
+                return StickyHeaderHandler.TYPE_STICKY_VIEW;
+            } else {
+                return 2;
+            }
+        }
+        return 2;
+    }
+```
+
+> 也可以使用StickyGridLayoutManager，只需将最后一个参数传入 adapter 即可
+
+注意：使用置顶item时，不能使用自带的下拉刷新。
