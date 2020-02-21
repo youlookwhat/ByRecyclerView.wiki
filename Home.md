@@ -12,7 +12,7 @@
 - 8.优化过的BaseAdapter (RecyclerView / ListView)，减少大量代码
 - 9.Adapter结合DataBinding使用 (RecyclerView / ListView)
 - 10.可添加万能分隔线（LinearLayout / GridLayout / StaggeredGridLayout）
-- 11.可设置悬浮item，StickyView
+- 11.可简单设置粘性header，StickyView
 - 12.默认使用AndoridX，且支持Support
 
 ## 1 引入及极速设置
