@@ -415,18 +415,14 @@ StickyLinearLayoutManager layoutManager = new StickyLinearLayoutManager(getConte
 2、在adapter里，将悬浮的item的ItemViewType设置为StickyHeaderHandler.TYPE_STICKY_VIEW
 
 ```java
-    @Override
-    public int getItemViewType(int position) {
-        if (0 <= position && position < getData().size()) {
-            DataItemBean itemData = getItemData(position);
-            if ("title".equals(itemData.getType())) {
-                return StickyHeaderHandler.TYPE_STICKY_VIEW;
-            } else {
-                return 2;
-            }
-        }
+@Override
+public int getItemViewType(int position) {
+    if ("title".equals(getItemData(position).getType())) {
+        return StickyHeaderHandler.TYPE_STICKY_VIEW;
+    } else {
         return 2;
     }
+}
 ```
 
 > 也可以使用StickyGridLayoutManager，只需将最后一个参数传入 adapter 即可
