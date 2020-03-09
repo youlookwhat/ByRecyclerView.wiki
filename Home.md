@@ -12,8 +12,9 @@
 - 8.优化过的BaseAdapter (RecyclerView / ListView)，减少大量代码
 - 9.Adapter结合DataBinding使用 (RecyclerView / ListView)
 - 10.可添加万能分隔线（LinearLayout / GridLayout / StaggeredGridLayout）
-- 11.可简单设置粘性header，StickyView
-- 12.默认使用AndoridX，且支持Support
+- 11.可设置粘性header，StickyView
+- 12.可配置Skeleton骨架图
+- 13.默认使用AndoridX，且支持Support
 
 ## 1 引入及极速设置
 ### 1.1 引入 [![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
@@ -431,3 +432,48 @@ StickyLinearLayoutManager layoutManager = new StickyLinearLayoutManager(getConte
 > 也可以使用StickyGridLayoutManager，只需将最后一个参数传入 adapter 即可
 
 注意：使用置顶item时，不能使用自带的下拉刷新。
+
+## 6 设置Skeleton骨架图
+> 骨架图处理,在设置完 ByRV 的一切配置后执行，可设置 list、grid、View、HeaderView 具体请见项目示例代码
+
+### 6.1 设置item骨架图
+通过额外setAdapter实现 【在之前 不能 setAdapter()】
+示例代码：
+
+```java
+// 显示
+skeletonScreen = BySkeleton
+        .bindItem(binding.recyclerView)
+        .adapter(mAdapter)// 必须设置adapter，且在此之前不要设置adapter
+        .shimmer(false)// 是否有动画
+        .load(R.layout.layout_by_default_item_skeleton)// item骨架图
+        .angle(30)// 微光角度
+        .frozen(false) // 是否不可滑动
+        .color(R.color.colorWhite)// 动画的颜色
+        .duration(1500)// 微光一次显示时间
+        .count(10)// item个数
+        .show();
+
+// 隐藏
+skeletonScreen.hide();
+```
+
+### 6.2 设置view骨架图
+通过setStateView实现 【在之前 需要 setAdapter()】
+示例代码：
+
+```java
+// 显示
+skeletonScreen = BySkeleton
+        .bindView(binding.recyclerView)
+        .load(R.layout.layout_skeleton_view)// view骨架图
+        .shimmer(true)// 是否有动画
+        .angle(20)// 微光角度
+        .color(R.color.colorWhite)// 动画的颜色
+        .duration(1500)// 微光一次显示时间
+        .show();
+
+// 隐藏
+skeletonScreen.hide();
+```
+
