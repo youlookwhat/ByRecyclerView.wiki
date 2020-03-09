@@ -28,6 +28,10 @@
 
 #### 5 [设置StickyView][50]
 
+#### 6 [设置Skeleton骨架图][60]
+ - 6.1 [设置item骨架图][61]
+ - 6.2 [设置view骨架图][62]
+
 [1]:https://github.com/youlookwhat/ByRecyclerView/wiki#1-%E5%BC%95%E5%85%A5%E5%8F%8A%E6%9E%81%E9%80%9F%E8%AE%BE%E7%BD%AE
 [2]:https://github.com/youlookwhat/ByRecyclerView/wiki#11-%E5%BC%95%E5%85%A5
 [3]:https://github.com/youlookwhat/ByRecyclerView/wiki#12-%E6%9E%81%E9%80%9F%E8%AE%BE%E7%BD%AE
@@ -57,3 +61,7 @@
 [42]:https://github.com/youlookwhat/ByRecyclerView/wiki#42-%E7%BB%99%E5%AE%AB%E6%A0%BC%E7%80%91%E5%B8%83%E6%B5%81%E8%AE%BE%E7%BD%AE%E5%88%86%E5%89%B2%E7%BA%BF
 
 [50]:https://github.com/youlookwhat/ByRecyclerView/wiki#5-%E8%AE%BE%E7%BD%AEstickyview
+
+[60]:https://github.com/youlookwhat/ByRecyclerView/wiki#6-%E8%AE%BE%E7%BD%AEskeleton%E9%AA%A8%E6%9E%B6%E5%9B%BE
+[61]:https://github.com/youlookwhat/ByRecyclerView/wiki#61-%E8%AE%BE%E7%BD%AEitem%E9%AA%A8%E6%9E%B6%E5%9B%BE
+[62]:https://github.com/youlookwhat/ByRecyclerView/wiki#62-%E8%AE%BE%E7%BD%AEview%E9%AA%A8%E6%9E%B6%E5%9B%BE
