@@ -1,11 +1,14 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.16'
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.16-support' // support版本
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.17'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.17-support' // support版本
+
+## 1.0.17 
+ - 增加可设置Skeleton骨架图
 
 ## 1.0.16
- - 增加悬浮item设置，具体请见wiki，谢谢~
+ - 增加悬浮item设置
 
 ## 1.0.15
  - 优化destroy的操作
