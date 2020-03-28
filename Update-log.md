@@ -1,8 +1,11 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.17'
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.17-support' // support版本
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本
+
+## 1.0.18
+ - fix setSpanSizeLookup会发生错乱 [issues/13](https://github.com/youlookwhat/ByRecyclerView/issues/13)
 
 ## 1.0.17 
  - 增加可设置Skeleton骨架图
