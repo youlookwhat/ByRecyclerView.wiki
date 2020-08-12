@@ -4,6 +4,19 @@
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.1.0'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本
 
+## 1.1.2
+ - 新增
+   - `OnItemFilterClickListener` item防止重复点击
+   - `OnItemChildFilterClickListener` item子view防止重复点击
+ 
+## 1.1.0
+fix 
+`
+if (!adapter.hasObservers()) {
+            adapter.registerAdapterDataObserver(mDataObserver);
+        }
+`
+
 ## 1.1.0
  - 最后一行显示即加载，不必完全显示
 
