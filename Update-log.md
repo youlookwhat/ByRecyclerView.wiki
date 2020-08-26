@@ -1,8 +1,12 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.1.0'
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.1.3'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.1.3
+ - 优化`OnItemFilterClickListener`和`OnItemChildFilterClickListener`代码
+ - 更改加载更多View的进度条默认颜色，默认取`colorAccent`
 
 ## 1.1.2
  - 新增
