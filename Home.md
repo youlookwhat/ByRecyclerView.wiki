@@ -8,13 +8,12 @@
 - 4.可设置自定义 下拉刷新布局 和 加载更多布局
 - 5.添加/移除 HeaderView、FooterView
 - 6.设置各种状态布局 EmptyView / LoadingView / ErrorView
-- 7.添加item的点击/长按事件
-- 8.优化过的BaseAdapter (RecyclerView / ListView)，减少大量代码
-- 9.Adapter结合DataBinding使用 (RecyclerView / ListView)
-- 10.可添加万能分隔线（LinearLayout / GridLayout / StaggeredGridLayout）
+- 7.添加item的点击/长按事件(防止重复点击)
+- 8.优化过的BaseAdapter (RV/LV)，减少大量代码
+- 9.Adapter结合DataBinding使用 (RV/LV)
+- 10.可添加万能分隔线（线性/宫格/瀑布流）
 - 11.可设置粘性header，StickyView
 - 12.可配置Skeleton骨架图
-- 13.默认使用AndoridX，且支持Support
 
 ## 1 引入及极速设置
 ### 1.1 引入 [![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
@@ -123,6 +122,14 @@ mRecyclerView.setOnItemClickListener(new ByRecyclerView.OnItemClickListener() {
         DataItemBean itemData = mAdapter.getItemData(position);// 通过adapter获取对应position的数据
     }
 });
+
+// 防止重复点击
+mRecyclerView.setOnItemClickListener(new OnItemFilterClickListener() {
+    @Override
+    protected void onSingleClick(View v, int position) {
+
+    }
+});
 ```
 
 ### 2.4 添加item长按事件
@@ -212,7 +219,7 @@ recyclerView.setLoadingMoreView(new NeteaseLoadMoreView(this));
 // 首先需要在ViewHolder里添加点击事件
 holder.addOnClickListener(R.id.tv_text);
 
-// 然后给recyclerView设置点击监听
+// 然后给recyclerView设置子view点击监听
 recyclerView.setOnItemChildClickListener(new ByRecyclerView.OnItemChildClickListener() {
     @Override
     public void onItemChildClick(View view, int position) {
@@ -224,6 +231,15 @@ recyclerView.setOnItemChildClickListener(new ByRecyclerView.OnItemChildClickList
         }
     }
 });
+
+// 设置防重复的点击事件
+recyclerView.setOnItemChildClickListener(new OnItemChildFilterClickListener() {
+    @Override
+    public void onSingleClick(View view, int position) {
+        
+    }
+});
+
 ```
 
 ### 2.13 添加子View的长按事件
