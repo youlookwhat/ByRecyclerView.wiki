@@ -1,8 +1,12 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.1.3'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.1.4'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.1.4
+ - 处理在ViewPager2中下拉刷新时左右移动中断的问题，可setDispatchTouch(false)取消处理
+ - 增加setStateViewEnabled(boolean stateViewEnabled, boolean isRemoveRefresh)，状态布局可直接remove
 
 ## 1.1.3
  - 优化`OnItemFilterClickListener`和`OnItemChildFilterClickListener`代码
