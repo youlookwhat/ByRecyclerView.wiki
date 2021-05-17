@@ -1,8 +1,11 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.1.5'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.1.6'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.1.6
+ - 新增处理 横向宫格分割线
 
 ## 1.1.5
  - 解决setStateView可能存在的错误
