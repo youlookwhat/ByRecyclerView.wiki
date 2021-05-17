@@ -30,8 +30,8 @@ allprojects {
 然后在dependencies添加
 ```
 dependencies {
-	implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18'         // 默认AndroidX版本
-	implementation "com.github.youlookwhat:ByRecyclerView:1.0.18-support" // support版本引入
+	implementation 'com.github.youlookwhat:ByRecyclerView:1.1.6'
+	implementation "com.github.youlookwhat:ByRecyclerView:1.0.18-support" // support版本已不再支持
 }
 ```
 ### 1.2 极速设置
