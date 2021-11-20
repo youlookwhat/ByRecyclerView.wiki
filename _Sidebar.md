@@ -16,6 +16,7 @@
  - 2.11 [自定义加载更多][15]
  - 2.12 [子View点击事件][16]
  - 2.13 [子View长按事件][17]
+ - 2.14 [item 局部刷新][18]
 
 #### 3 [Adapter][30]
  - 3.1 [单类型列表][31]
@@ -50,6 +51,7 @@
 [15]:https://github.com/youlookwhat/ByRecyclerView/wiki#211-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8A%A0%E8%BD%BD%E6%9B%B4%E5%A4%9A%E5%B8%83%E5%B1%80
 [16]:https://github.com/youlookwhat/ByRecyclerView/wiki#212-%E6%B7%BB%E5%8A%A0%E5%AD%90view%E7%9A%84%E7%82%B9%E5%87%BB%E4%BA%8B%E4%BB%B6
 [17]:https://github.com/youlookwhat/ByRecyclerView/wiki#213-%E6%B7%BB%E5%8A%A0%E5%AD%90view%E7%9A%84%E9%95%BF%E6%8C%89%E4%BA%8B%E4%BB%B6
+[18]:https://github.com/youlookwhat/ByRecyclerView/wiki#214-item-%E5%B1%80%E9%83%A8%E5%88%B7%E6%96%B0
 
 [30]:https://github.com/youlookwhat/ByRecyclerView/wiki#3-adapter
 [31]:https://github.com/youlookwhat/ByRecyclerView/wiki#31-%E5%8D%95%E7%B1%BB%E5%9E%8B%E5%88%97%E8%A1%A8%E6%9E%81%E7%AE%80%E5%AE%9E%E7%8E%B0
