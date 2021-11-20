@@ -1,8 +1,36 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.1.6'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.2.0'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.2.0
+ - 新增 Item局部刷新，具体请见demo示例
+
+```java
+//  设置要局部刷新的position及payload
+adapter.refreshNotifyItemChanged(position, PayloadAdapter.PAYLOAD_COLLECT);
+
+// adapter里额外再继承 bindViewPayloads 方法
+@Override
+protected void bindViewPayloads(@NonNull BaseBindingHolder holder, @NonNull DataItemBean bean, @NonNull ItemPayloadBinding binding, int position, @NonNull List<Object> payloads) {
+    for (Object p : payloads) {
+        int code = (int) p;
+        switch (code) {
+            case PAYLOAD_ZAN:
+                binding.tvZan.setText(bean.getIsZan() == 1 ? "已赞" : "点赞");
+                break;
+            case PAYLOAD_COLLECT:
+                binding.tvCollect.setText(bean.getIsCollect() == 1 ? "已收藏" : "收藏");
+                break;
+            default:
+                break;
+
+        }
+    }
+}
+
+```
 
 ## 1.1.6
  - 新增处理 横向宫格分割线
