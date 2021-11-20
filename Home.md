@@ -14,6 +14,7 @@
 - 10.可添加万能分隔线（线性/宫格/瀑布流）
 - 11.可设置粘性header，StickyView
 - 12.可配置Skeleton骨架图
+- 13.item 局部刷新
 
 ## 1 引入及极速设置
 ### 1.1 引入 [![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
@@ -259,6 +260,31 @@ recyclerView.setOnItemChildLongClickListener(new ByRecyclerView.OnItemChildLongC
         }
     }
 });
+```
+
+### 2.14 item 局部刷新
+```java
+//  设置要局部刷新的position及payload
+adapter.refreshNotifyItemChanged(position, PayloadAdapter.PAYLOAD_COLLECT);
+
+// adapter里额外再继承 bindViewPayloads 方法
+@Override
+protected void bindViewPayloads(@NonNull BaseBindingHolder holder, @NonNull DataItemBean bean, @NonNull ItemPayloadBinding binding, int position, @NonNull List<Object> payloads) {
+    for (Object p : payloads) {
+        int code = (int) p;
+        switch (code) {
+            case PAYLOAD_ZAN:
+                binding.tvZan.setText(bean.getIsZan() == 1 ? "已赞" : "点赞");
+                break;
+            case PAYLOAD_COLLECT:
+                binding.tvCollect.setText(bean.getIsCollect() == 1 ? "已收藏" : "收藏");
+                break;
+            default:
+                break;
+
+        }
+    }
+}
 ```
 
 ## 3 Adapter
