@@ -1,8 +1,11 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.2.0'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.2.1'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.2.1
+ - [完善] 使用`refreshNotifyItemChanged(position, payload);`不继承`bindViewPayloads`时，默认使用`bindView`处理。
 
 ## 1.2.0
  - 新增 Item局部刷新，具体请见demo示例
@@ -14,6 +17,8 @@ adapter.refreshNotifyItemChanged(position, PayloadAdapter.PAYLOAD_COLLECT);
 // adapter里额外再继承 bindViewPayloads 方法
 @Override
 protected void bindViewPayloads(@NonNull BaseBindingHolder holder, @NonNull DataItemBean bean, @NonNull ItemPayloadBinding binding, int position, @NonNull List<Object> payloads) {
+     // 删除掉这一行，自己处理，不走bindView()
+     // super.bindViewPayloads(holder, bean, binding, position, payloads);
     for (Object p : payloads) {
         int code = (int) p;
         switch (code) {
