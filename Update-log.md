@@ -1,8 +1,43 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.2.1'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.0'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.3.0
+增加**自动加载更多功能**，即相比以前只用在设置监听时加上状态`true`即可，使用方式：
+```java
+void setOnLoadMoreListener(boolean isAutoLoadMore, OnLoadMoreListener listener)
+void setOnLoadMoreListener(boolean isAutoLoadMore, int preLoadNumber, OnLoadMoreListener listener)
+
+/**
+ * 设置加载更多监听
+ *
+ * @param isAutoLoadMore 是否自动加载
+ * @param preLoadNumber  自动加载时，默认滑动到倒数第[preLoadNumber]条数据加载，默认1
+ * @param listener       监听器
+ * @param delayMillis    延迟多少毫秒执行加载更多
+ */
+void setOnLoadMoreListener(boolean isAutoLoadMore, int preLoadNumber, OnLoadMoreListener listener, long delayMillis)
+```
+1. 如果不设置，默认还是使用上拉松手加载更多机制(**暂定，如果大部分人建议默认自动加载更多，可再调整**)
+2. 设置后如果想取消自动加载还是使用`recyclerView.setLoadMoreEnabled(false);`
+3. 不满一屏不加载更多`setNotFullScreenNoLoadMore()`，只对`上拉松手加载更多`有效
+
+PS：如果自定义了加载更多布局，会有提示错误，需要实现`getState()`方法，添加示例：
+```java
+private int mState = BaseLoadMore.STATE_COMPLETE;
+@Override
+public void setState(int state) {
+    mState = state;
+}
+@Override
+public int getState() {
+    return mState;
+}
+```
+具体请见：[SimpleLoadMoreView.java](https://github.com/youlookwhat/ByRecyclerView/blob/develop/ByRecyclerview/src/main/java/me/jingbin/library/SimpleLoadMoreView.java)
+
 
 ## 1.2.1
  - [完善] 使用`refreshNotifyItemChanged(position, payload);`不继承`bindViewPayloads`时，默认使用`bindView`处理。
