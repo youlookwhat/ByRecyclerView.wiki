@@ -4,6 +4,14 @@
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.0'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
 
+## 1.3.1
+修复可能发生的角标越界异常
+```java
+if (mData != null && mData.size() > 0 && position < mData.size()) {
+    return mData.get(position);
+}
+```
+
 ## 1.3.0
 增加**自动加载更多功能**，即相比以前只用在设置监听时加上状态`true`即可，使用方式：
 ```java
