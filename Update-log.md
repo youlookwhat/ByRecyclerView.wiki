@@ -1,8 +1,22 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.0'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.2'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.3.2
+fix item 悬浮置顶加入下拉刷新 ，悬浮错位 [issues/57](https://github.com/youlookwhat/ByRecyclerView/issues/57)
+
+[相关代码修改](https://github.com/youlookwhat/ByRecyclerView/commit/f9ce5b1cb34d801e107c4680a059153b98dc4c0f)。
+感谢提出者 [PYJVIP](https://github.com/PYJVIP)，还给了解决方案。
+
+```java
+if (StickyHeaderHandler.TYPE_STICKY_VIEW == mBaseAdapter.getItemViewType(i)) {
+    int customTopItemViewCount = mBaseAdapter.getCustomTopItemViewCount();
+    mHeaderPositions.add(i + customTopItemViewCount);
+}
+```
+
 
 ## 1.3.1
 修复可能发生的角标越界异常
