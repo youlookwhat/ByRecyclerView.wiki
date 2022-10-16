@@ -1,8 +1,26 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.2'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.5'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.3.5
+```
+    /**
+     * 设置数据 和 处理空视图。
+     * 如果想列表上方状态视图(StateView)，不能使用这个方法。
+     *
+     * @param isFirstPage 是否是第一页
+     * @param data        需要设置的数据
+     * @param emptyView   空视图的View
+     */
+    public void setPageData(boolean isFirstPage, List<T> data, View emptyView)
+```
+
+增加setPageData()一行代码即可处理列表显示数据。
+
+## 1.3.3
+优化：内存释放和临界状态的处理
 
 ## 1.3.2
 fix item 悬浮置顶加入下拉刷新 ，悬浮错位 [issues/57](https://github.com/youlookwhat/ByRecyclerView/issues/57)
