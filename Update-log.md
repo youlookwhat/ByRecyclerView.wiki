@@ -1,8 +1,17 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.5'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.6'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.3.6
+fix 优化判断是否能加载更多逻辑。_感谢来自QQ群的[BugMaker]使用者提出~_
+```
+public boolean isLoadMoreEnabled() {
+    return mLoadMoreListener != null && (mLoadMoreEnabledStatus == 1 || mLoadMoreEnabledStatus == 2);
+}
+```
+
 
 ## 1.3.5
 ```
