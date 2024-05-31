@@ -1,8 +1,20 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.3.6'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.4.0'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.4.0
+adapter里新增：
+```
+setPageEmptyView(View emptyView)
+setPageData(boolean isFirstPage, List<T> data)
+```
+
+在adapter里可单独设置emptyView，然后再使用`setPageData()`
+
+## 1.3.7
+fix removeData() [详细](https://github.com/youlookwhat/ByRecyclerView/commit/ad5e59bd07e5066adb04d4e0fa33d7a2a77c57f2)
 
 ## 1.3.6
 fix 优化判断是否能加载更多逻辑。_感谢来自QQ群的[BugMaker]使用者提出~_
