@@ -1,8 +1,18 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.4.0'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.4.1'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.4.1
+ListView的BaseListAdapter 优化和新增 ```setNewData()```
+
+```
+public void setNewData(List<T> data) {
+    this.mData = data == null ? new ArrayList<T>() : data;
+    notifyDataSetChanged();
+}
+```
 
 ## 1.4.0
 adapter里新增：
