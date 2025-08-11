@@ -1,8 +1,55 @@
 最新版本：[![jitpack](https://jitpack.io/v/youlookwhat/ByRecyclerView.svg)](https://jitpack.io/#youlookwhat/ByRecyclerView) 
 
 > 引入：
- >- implementation 'com.github.youlookwhat:ByRecyclerView:1.4.1'
+ >- implementation 'com.github.youlookwhat:ByRecyclerView:1.4.2'
  >- implementation 'com.github.youlookwhat:ByRecyclerView:1.0.18-support' // support版本停止支持
+
+## 1.4.2
+
+1. 去掉`setStateViewEnabled(boolean stateViewEnabled, boolean isRemoveRefresh)`，只支持一个参数的。
+
+注意：使用`setStateViewEnabled(false)`后，需要刷新 `setNewData()` 或 `notifyDataSetChanged()`;
+
+PS:
+**不要频繁的addHeaderView和removeHeaderView，这样会导致错误。
+建议的使用方法是：addHeaderView时，将HeaderView里的布局隐藏，然后在合适的逻辑下显示。**
+
+```java
+    /**
+     * Sets whether the StateView is displayed
+     * later need setNewData() or notifyDataSetChanged();
+     *
+     * @param isRemoveRefresh Whether to remove StateView immediately
+     */
+    public void setStateViewEnabled(boolean stateViewEnabled, boolean isRemoveRefresh) {
+        this.mStateViewEnabled = stateViewEnabled;
+//        if (isRemoveRefresh && !mStateViewEnabled) {
+//            if (mWrapAdapter != null) {
+//                mWrapAdapter.getOriginalAdapter().notifyItemRemoved(getPullHeaderSize() + getHeaderViewCount());
+//            }
+//        }
+    }
+```
+
+2. 新增了 自动刷新示例代码：
+```java
+        // 下拉刷新监听
+        binding.recyclerView.setOnRefreshListener(new ByRecyclerView.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+                binding.recyclerView.setRefreshing(false);
+            }
+        }, 1000);
+        binding.recyclerView.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                // 延迟200毫秒后执行自动刷新
+                binding.recyclerView.setRefreshing(true);
+            }
+        }, 200);
+
+```
+demo在这里: [SkeletonViewActivity.java](https://github.com/youlookwhat/ByRecyclerView/blob/master/app/src/main/java/me/jingbin/byrecyclerview/activity/SkeletonViewActivity.java)
 
 ## 1.4.1
 ListView的BaseListAdapter 优化和新增 ```setNewData()```
