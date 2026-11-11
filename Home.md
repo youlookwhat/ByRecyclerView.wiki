@@ -4,7 +4,7 @@
 ## 特性
 - 1.支持 下拉刷新、加载更多
 - 2.可随意切换 自带下拉刷新布局 / SwipeRefreshLayout
-- 3.加载更多机制：手动上拉才执行加载更多
+- 3.加载更多机制：上拉松手加载（默认，不满一屏上拉才加载）/ 自动加载更多（`setOnLoadMoreListener(true, listener)`）
 - 4.可设置自定义 下拉刷新布局 和 加载更多布局
 - 5.添加/移除 HeaderView、FooterView
 - 6.设置各种状态布局 EmptyView / LoadingView / ErrorView
@@ -31,8 +31,10 @@ allprojects {
 然后在dependencies添加
 ```
 dependencies {
-	implementation 'com.github.youlookwhat:ByRecyclerView:1.1.6'
-	implementation "com.github.youlookwhat:ByRecyclerView:1.0.18-support" // support版本已不再支持
+	implementation 'com.github.youlookwhat:ByRecyclerView:1.4.2'
+	// RecyclerView 和 Material 在库中是 compileOnly，需要应用自己引入
+	implementation 'androidx.recyclerview:recyclerview:1.3.0'
+	implementation 'com.google.android.material:material:1.10.0'
 }
 ```
 ### 1.2 极速设置
@@ -102,7 +104,7 @@ mRecyclerView.setRefreshing(false); // 取消刷新重置参数，包括加载�
 
 ```java
 // 想要使用加载更多，必须设置监听或将加载更多开关打开。
-// 只打开开关不设置加载更多监听，多出现在只想在列表最后设置`没有更多数据了`的布局。
+// 注意：没有设置加载更多监听时，开关不会生效（isLoadMoreEnabled() 需要监听不为空）。
 mRecyclerView.setLoadMoreEnabled(true);
 
 mRecyclerView.setOnLoadMoreListener(new ByRecyclerView.OnLoadMoreListener() {
@@ -149,7 +151,7 @@ mRecyclerView.setOnItemLongClickListener(new ByRecyclerView.OnItemLongClickListe
 // add
 recyclerView.addHeaderView(getView() / layoutId);
 // remove
-recyclerView.removeHeaderView(getView() / layoutId));
+recyclerView.removeHeaderView(getView());  // 只支持传入 View
 // removeAll
 recyclerView.removeAllHeaderView();
 
@@ -167,7 +169,7 @@ LayoutHeaderViewBinding headerBinding = DataBindingUtil.inflate(LayoutInflater.f
 // add
 recyclerView.addFooterView(getView() / layoutId));
 // remove
-recyclerView.removeFooterView(getView() / layoutId));
+recyclerView.removeFooterView(getView());  // 只支持传入 View
 // removeAll
 recyclerView.removeAllFooterView();
 
@@ -468,7 +470,7 @@ public int getItemViewType(int position) {
 
 > 也可以使用StickyGridLayoutManager，只需将最后一个参数传入 adapter 即可
 
-注意：使用置顶item时，不能使用自带的下拉刷新。
+> 置顶item可以和自带下拉刷新一起使用（1.3.2 已修复），示例见 demo 的 StickyLinearFragment。
 
 ## 6 设置Skeleton骨架图
 > 骨架图处理,在设置完 ByRV 的一切配置后执行，可设置 list、grid、View、HeaderView 具体请见项目示例代码
