@@ -1,6 +1,8 @@
 ## 概述
 **ByRecyclerView**是一个用来处理App中列表展示的框架。它最大的优点在于，`RecyclerView`和`Adatper`两者可以分开使用、自带下拉刷新也可使用SwipeRefreshLayout、不足一屏上拉才加载更多。
 
+如需 AI 协助接入，请让它阅读 [README](https://github.com/youlookwhat/ByRecyclerView) 和 [AGENTS.md](https://github.com/youlookwhat/ByRecyclerView/blob/master/AGENTS.md)，并结合项目实际依赖、数据接口进行编译和验证。
+
 ## 特性
 - 1.支持 下拉刷新、加载更多
 - 2.可随意切换 自带下拉刷新布局 / SwipeRefreshLayout
@@ -70,10 +72,10 @@ mAdapter.setNewData(list);   // 设置第一页数据
 mRecyclerView.setOnLoadMoreListener(new ByRecyclerView.OnLoadMoreListener() {
     @Override
     public void onLoadMore() {
-         mAdapter.addData(list);            // 设置及刷新数据
-         mRecyclerView.loadMoreComplete();  // 加载更多完成 
-         mRecyclerView.loadMoreEnd();       // 没有更多内容了
-         mRecyclerView.loadMoreFail();      // 加载更多失败
+         // 请求下一页后，根据结果选择一种状态：
+         // 成功且还有更多：mAdapter.addData(list); mRecyclerView.loadMoreComplete();
+         // 没有更多：mRecyclerView.loadMoreEnd();
+         // 失败：mRecyclerView.loadMoreFail();
     }
 });
 ```
@@ -103,17 +105,15 @@ mRecyclerView.setRefreshing(false); // 取消刷新重置参数，包括加载�
 > 设置监听即表示开启加载更多。不设置默认不开启。
 
 ```java
-// 想要使用加载更多，必须设置监听或将加载更多开关打开。
-// 注意：没有设置加载更多监听时，开关不会生效（isLoadMoreEnabled() 需要监听不为空）。
+// 加载更多需要设置监听；以下开关可用于重新开启已设置监听的加载更多。
 mRecyclerView.setLoadMoreEnabled(true);
 
 mRecyclerView.setOnLoadMoreListener(new ByRecyclerView.OnLoadMoreListener() {
     @Override
     public void onLoadMore() {
-         mAdapter.addData(list);            // 设置及刷新数据(对应adapter方法)
-         mRecyclerView.loadMoreComplete();  // 加载更多完成 
-         mRecyclerView.loadMoreEnd();       // 没有更多内容了
-         mRecyclerView.loadMoreFail();      // 加载更多失败(点击或再次上拉都会再次调用加载更多接口)
+         // 成功且还有更多：mAdapter.addData(list); mRecyclerView.loadMoreComplete();
+         // 没有更多：mRecyclerView.loadMoreEnd();
+         // 失败：mRecyclerView.loadMoreFail(); 点击失败布局或再次上拉可重试。
     }
 }, delayMillis);// delayMillis: 延迟多少毫秒调用接口
 ```
@@ -149,9 +149,9 @@ mRecyclerView.setOnItemLongClickListener(new ByRecyclerView.OnItemLongClickListe
 
 ```java
 // add
-recyclerView.addHeaderView(getView() / layoutId);
+recyclerView.addHeaderView(headerView); // 也可传入布局资源 ID
 // remove
-recyclerView.removeHeaderView(getView());  // 只支持传入 View
+recyclerView.removeHeaderView(headerView);  // 只支持传入 View
 // removeAll
 recyclerView.removeAllHeaderView();
 
@@ -167,9 +167,9 @@ LayoutHeaderViewBinding headerBinding = DataBindingUtil.inflate(LayoutInflater.f
 
 ```java
 // add
-recyclerView.addFooterView(getView() / layoutId));
+recyclerView.addFooterView(footerView); // 也可传入布局资源 ID
 // remove
-recyclerView.removeFooterView(getView());  // 只支持传入 View
+recyclerView.removeFooterView(footerView);  // 只支持传入 View
 // removeAll
 recyclerView.removeAllFooterView();
 
@@ -181,7 +181,7 @@ recyclerView.setFootViewEnabled(false);
 > loadingView / emptyView / errorView 只会存在一个，所以调用这个方法即可
 
 ```java
-recyclerView.setStateView(getView() / layoutId);
+recyclerView.setStateView(stateView); // 也可传入布局资源 ID
 
 // 不显示stateView，调用后需要刷新adapter
 recyclerView.setStateViewEnabled(false);
@@ -336,7 +336,7 @@ public class DataAdapter extends BaseBindingAdapter<DataItemBean, ItemHomeBindin
     }
 
     @Override
-    protected void bindView(BaseBindingHolder holder, ItemHomeBinding binding, DataItemBean bean, int position) {
+    protected void bindView(BaseBindingHolder holder, DataItemBean bean, ItemHomeBinding binding, int position) {
         binding.tvText.setText(bean.getTitle() + ": " + position);
     }
 }
@@ -515,4 +515,3 @@ skeletonScreen = BySkeleton
 // 隐藏
 skeletonScreen.hide();
 ```
-

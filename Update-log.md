@@ -6,7 +6,7 @@
 
 ## 1.4.2
 
-1. 去掉`setStateViewEnabled(boolean stateViewEnabled, boolean isRemoveRefresh)`，只支持一个参数的。
+1. 建议使用单参数 `setStateViewEnabled(boolean)`。更正：1.4.2 源码中双参数重载仍然存在，但立即移除的代码已注释，不能依赖第二个参数立即刷新。
 
 注意：使用`setStateViewEnabled(false)`后，需要刷新 `setNewData()` 或 `notifyDataSetChanged()`;
 
@@ -314,4 +314,3 @@ if (!adapter.hasObservers()) {
  - 8.优化过的BaseListAdapter
  - 9.结合DataBinding (RecyclerView / ListView)
  - 10.默认使用AndoridX，且支持Support
-
